@@ -15,13 +15,13 @@ class SetLangMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-
-        //lang le establezco con uno de estos valores:
-        //si tngo en variable de seseión llamada lang
-        //si no le dejo el valor que tengo en el fichero de configuración
-        $lang=session("lang")?? config("app.locale");
-
-        //modifico la variable de mi app global Locale
+        //Lang lo estabezco con uno de estos valores:
+        //Si tengo en variable de sesion llamada lang
+        // Si no le dejo el valor que tenga en el fichero de configuración
+        info (session()->all());
+        $lang = session()->get('lang')?? config('app.locale');
+        info ("Seleccionado idioma $lang");
+        //Modifico la variable de mi app global LOCALLE
         app()->setLocale($lang);
 
         return $next($request);

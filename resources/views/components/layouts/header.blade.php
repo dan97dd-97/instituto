@@ -18,6 +18,7 @@ h-header bg-header
             </select>
         </form>
         @guest
+            @csrf
 
             <a href="{{route("login")}}">
                 <button class="btn btn-sm btn-primary">{{__("Login")}}</button>

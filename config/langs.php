@@ -5,12 +5,12 @@ return [
         "name" => "Español",
         "flag" => "🇪🇸",
     ],
-    "fr" => [
-        "name" => "France",
-        "flag" => "🇫🇷"
-    ],
     "en" => [
         "name" => "English",
         "flag" => "🇬🇧"
+    ],
+     "bg" => [
+    "name" => "Български",
+    "flag" => "🇧🇬"
     ]
 ];
