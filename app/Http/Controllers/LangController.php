@@ -13,7 +13,7 @@ class LangController extends Controller
     {
 
         $lang = request()->input("lang");
-        session()->put('lang', $lang);
+        session()->put('locale', $lang);
         info("En controlador con idioma seleccionado $lang");
         info("En controlador variables de sesion", session()->all());
 

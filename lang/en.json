@@ -260,5 +260,12 @@
     "Yes": "Yes",
     "You are receiving this email because we received a password reset request for your account.": "You are receiving this email because we received a password reset request for your account.",
     "You're logged in!": "You're logged in!",
-    "Your email address is unverified.": "Your email address is unverified."
+    "Your email address is unverified.": "Your email address is unverified.",
+    "GESTION DE INSTITUTO": "School Management",
+    "Selecciona idioma": "Select lang",
+    "about": "About",
+    "news": "News",
+    "projects": "Projects",
+    "teachers": "Teachers",
+    "students": "Students"
 }

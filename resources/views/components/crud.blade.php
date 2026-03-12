@@ -1,9 +1,18 @@
+<head>
+    ...
+    <!-- Scripts -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <!-- SweetAlert2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
 @props([
     'resource'=>"",
     'campos'=>[], //Array asociativo con nombre_campos => titulo para la tabla ("start_date"=>"Fecha de comienzo")
     'filas'=>[], //Un array de objetos
     'page'=>$_GET['page']??1
 ])
+
 
 
 <a href="{{route("$resource.create")}}" class="btn btn-primary">Añadir {{strtoupper($resource)}}</a>
@@ -30,13 +39,11 @@
                     @endforeach
                     <td>
                         <form action="{{route("$resource.destroy",$fila->id)}}?page={{$page}}" method="POST">
-                            <form action="/teachers/delete/{{$fila->id}}?page={{$page}}" method="POST">
-                                @csrf
-                                @method('DELETE')
-                                <input type="submit" value="Borrar" class="btn btn-warning"
-                                       onclick="return confirm('Seguro que quiers borrar')"
-                                >
-                            </form>
+                            @csrf
+                            @method('DELETE')
+                            <input type="button" value="Borrar" class="btn btn-warning"
+                                   onclick=" confirmarDelete(this)">
+                        </form>
                     </td>
                     <td>
                         <a href="{{route("$resource.edit", $fila->id)}}?page={{$page}}" class="btn btn-primary">Editar</a>
@@ -50,3 +57,17 @@
         {{$filas->links()}}
     </div>
 </div>
+<script>
+    function confirmarDelete (button){
+        Swal.fire({
+            title: "¿Seguro que quieres borrar?",
+            icon: "info",
+            showCancelButton:true,
+            confirmButtonText:"Borrar definitivo",
+        }).then( (result)=>{
+            if (result.isConfirmed){
+                button.closest('form').submit()
+            }
+        });
+    }
+</script>
