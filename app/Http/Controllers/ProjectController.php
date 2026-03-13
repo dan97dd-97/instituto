@@ -15,12 +15,7 @@ class ProjectController extends Controller
     {
         $projects = Project::paginate(10);
 
-        $campos = [
-            "name" => "Nombre",
-            "description" => "Descripción",
-            "start_date" => "Fecha de inicio",
-            "hours" => "Horas"
-        ];
+        $campos = Project::getLabels();
 
         return view('projects.index', compact('projects', 'campos'));
     }

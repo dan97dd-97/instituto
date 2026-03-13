@@ -23,6 +23,6 @@ class Project extends Model
     public $timestamps = true;
     static public function getLabels()
     {
-        return __('projects');
+        return __('project.fields');
     }
 }

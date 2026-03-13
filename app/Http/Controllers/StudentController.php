@@ -16,6 +16,8 @@ class StudentController extends Controller
         $students = Student::paginate(5);
         $campos = Student::getLabels();
 
+
+
         return view('students.index', compact('students', 'campos'));
     }
 

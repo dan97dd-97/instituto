@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Student extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'name',
         'year',
@@ -15,16 +16,8 @@ class Student extends Model
         'dni',
     ];
 
-    /**
-     * Devuelve los nombres de los campos para la tabla
-     */
-    public static function getLabels(): array
+    static public function getLabels(): array
     {
-        return [
-            'name'  => __('Nombre'),
-            'year'  => __('Año'),
-            'email' => __('Email'),
-            'dni'   => __('DNI'),
-        ];
+        return __('student.fields');
     }
 }

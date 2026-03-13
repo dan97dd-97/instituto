@@ -14,7 +14,7 @@ class Teacher extends Model
 
 
     static public function getLabels(){
-        return __("teacher");
+        return __("teacher.fields");
 
     }
 

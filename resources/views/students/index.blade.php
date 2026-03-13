@@ -1,7 +1,7 @@
 <x-layouts.layout>
-    <x-resource-table
+    <x-crud
         :resource="'students'"
-        :campos="['name'=>'Nombre','email'=>'Email','year'=>'Año','dni'=>'DNI']"
+        :campos="$campos"
         :filas="$students"
     />
     @if(session('success'))
