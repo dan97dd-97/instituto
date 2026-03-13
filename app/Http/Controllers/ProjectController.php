@@ -13,16 +13,15 @@ class ProjectController extends Controller
      */
     public function index()
     {
-        //Obtener todos los proyectos
-        $projects = Project::paginate(10);;
-        $campos =
-            [
-                "name" => "Nombre",
-                "description" => "Descripción",
-                "start_date" => "Fecha de inicio",
-                "hours" => "Horas"];
-        //Devolver un html  donde los  muestre, retornaré la vista y le paso los proyectos
-//        return view('projects.index',['projects'=>$projects]);
+        $projects = Project::paginate(10);
+
+        $campos = [
+            "name" => "Nombre",
+            "description" => "Descripción",
+            "start_date" => "Fecha de inicio",
+            "hours" => "Horas"
+        ];
+
         return view('projects.index', compact('projects', 'campos'));
     }
 
@@ -41,15 +40,9 @@ class ProjectController extends Controller
     {
         $datos = $request->input();
         Project::create($datos);
-        return redirect()->route('projects.index');
-    }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Project $project)
-    {
-        //
+        return redirect()->route('projects.index')
+            ->with('success', '¡Proyecto creado correctamente!');
     }
 
     /**
@@ -57,7 +50,9 @@ class ProjectController extends Controller
      */
     public function edit(Project $project)
     {
-        return view('projects.edit', compact('project'));
+        $page = request()->get('page');
+
+        return view('projects.edit', compact('project', 'page'));
     }
 
     /**
@@ -65,9 +60,13 @@ class ProjectController extends Controller
      */
     public function update(UpdateProjectRequest $request, Project $project)
     {
+        $page = request()->get('page');
+
         $datos = $request->input();
         $project->update($datos);
-        return redirect()->route('projects.index');
+
+        return redirect()->route('projects.index', ['page' => $page])
+            ->with('success', '¡Proyecto actualizado correctamente!');
     }
 
     /**
@@ -75,8 +74,16 @@ class ProjectController extends Controller
      */
     public function destroy(Project $project)
     {
-        $project->delete();
-        return redirect()->route('projects.index');
+        $page = request()->get('page');
 
+        $lastpage = Project::paginate()->lastPage();
+        if ($page > $lastpage) {
+            $page--;
+        }
+
+        $project->delete();
+
+        return redirect()->route('projects.index', ['page' => $page])
+            ->with('success', '¡Proyecto borrado correctamente!');
     }
 }

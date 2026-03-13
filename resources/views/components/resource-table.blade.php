@@ -1,4 +1,4 @@
-<?php
+
 @props([
     'resource' => "",      // nombre del recurso (ej: "students")
     'campos' => [],        // array asociativo 'nombre_campo' => 'Título de columna'

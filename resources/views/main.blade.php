@@ -20,18 +20,13 @@
         </div>
     @endguest
     @auth
-            <div class="card bg-base-100 image-full w-96 shadow-xl p-6">
-                <figure>
-                    <img
-                        src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
-                        alt="Shoes" />
-                </figure>
-
+            <div class="card w-96 rounded-xl shadow-lg bg-blue-100 border border-blue-300">
                 <div class="card-body">
-                    <h2 class="card-title">Te has logeado correctamente</h2>
-                    <p>
-                        Estás en la página de gestion de instituto
-                    </p>
+                    <h2 class="card-title text-blue-800 font-bold">Te has logeado correctamente</h2>
+                    <p class="text-blue-700">Estás en la página de gestión de instituto</p>
+                    <div class="card-actions justify-end">
+                        <!-- Aquí puedes poner botones si quieres -->
+                    </div>
                 </div>
             </div>
     @endguest
