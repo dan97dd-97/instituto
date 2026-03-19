@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Http\Controllers\TeacherController;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,19 +16,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::firstOrCreate(
-            ['email' => 'test@example.com'], // condición
+        // User::factory(10)->create();
+
+
+
+        $this->call(
             [
-                'name' => 'Test User',
-                'password' => bcrypt('password'),
-                'email_verified_at' => now(),
+                RolSeeders::class,
+                ProjectSeeder::class,
+                UserSeeder::class,
+                TaskSeeder::class,
             ]
         );
-
-        $this->call([
-            TeacherSeeder::class,
-            ProjectSeeder::class,
-            StudentSeeder::class,
-        ]);
     }
 }

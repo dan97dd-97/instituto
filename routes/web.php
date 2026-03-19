@@ -3,10 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\LangController;
-use App\Http\Controllers\StudentController;
-use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\CrudController;
 
 /*
 |--------------------------------------------------------------------------
@@ -34,11 +32,17 @@ Route::post('set_lang', LangController::class)->name('set_lang');
 
 /*
 |--------------------------------------------------------------------------
+| Rutas de Autenticación
+|--------------------------------------------------------------------------
+*/
+require __DIR__ . '/auth.php';
+
+/*
+|--------------------------------------------------------------------------
 | Rutas Protegidas por Autenticación
 |--------------------------------------------------------------------------
 */
-
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth'])->group(function () {
 
     // Perfil de usuario
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -50,27 +54,23 @@ Route::middleware('auth')->group(function () {
         return view('dashboard');
     })->middleware('verified')->name('dashboard');
 
-    // Recursos
-    Route::resource('teachers', TeacherController::class);
-    Route::resource('students', StudentController::class);
-    Route::resource('projects', ProjectController::class);
+
+
+    Route::middleware('auth')->group(function () {
+        Route::get('{resource}', [CrudController::class,'index'])->name('crud.index');
+        Route::get('{resource}/create', [CrudController::class,'create'])->name('crud.create');
+        Route::post('{resource}', [CrudController::class,'store'])->name('crud.store');
+        Route::get('{resource}/{id}/edit', [CrudController::class,'edit'])->name('crud.edit');
+        Route::put('{resource}/{id}', [CrudController::class,'update'])->name('crud.update');
+        Route::delete('{resource}/{id}', [CrudController::class,'destroy'])->name('crud.destroy');
+    });
 });
-
-/*
-|--------------------------------------------------------------------------
-| Rutas de Autenticación
-|--------------------------------------------------------------------------
-*/
-
-require __DIR__ . '/auth.php';
 
 /*
 |--------------------------------------------------------------------------
 | Fallback
 |--------------------------------------------------------------------------
 */
-
 Route::fallback(function () {
-    $url = request()->path();
-    // Aquí puedes manejar URLs no encontradas
+    return view('404'); // o puedes redirigir a la página principal
 });

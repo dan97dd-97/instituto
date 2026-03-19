@@ -1,8 +1,10 @@
 <x-layouts.layout>
     <x-crud
         resource="teachers"
-        :filas="$teachers"
-        :campos="$campos" />
+        :rows="$teachers"
+        :fields="$fields"
+        :table="$table"
+    />
     @if(session('success'))
         <div id="flash-message"
              class="fixed top-5 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-xl shadow-lg z-50">

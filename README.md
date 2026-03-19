@@ -105,5 +105,19 @@ Esta acción es un acción de dos pasos :
 
 
 
+## Roles 
+
+Definir los diferentes roles que va a ver en la página 
+
+1.Registrado(invitado)
+2.Teachers
+3.Students
+
+### Instalamos el paquete
+```bash
+composer require spatie/laravel-permission
+```
+
+
 
 
