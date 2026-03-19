@@ -17,17 +17,16 @@ class CrudController extends Controller
         $rol = config("resources.$resource");
         //consigo el nombre del recurso de la tabla correspondiente
 
-        $resource_name=$config['role'] ?? $resource;
+
+
+        $resource_name=config("resources.$resource.resource") ?? $resource;
 
         $model="App\\Models\\".Str::studly(Str::singular($resource_name));
 
         //Obtengo una paginación de 5 registros del model , teniendo en cuenta segun el rol
 
-        $rows=$model::role($rol)->paginate(5);
-        $rows=$model::paginate(5);
 
-
-        if (isset (config['role'])) {
+        if (isset ($config['role'])) {
             $rol = $config['role'];
             $rows = $model::role($rol)->paginate(5);
 
@@ -36,11 +35,11 @@ class CrudController extends Controller
 
 
         //nombre de tabla
-        $tabla=__("$resource.tabla");
+        $table=__("$resource.tabla");
         $fields=$model::getFields();
         //Nombre del las columnas y filas
 
-        return view ("crud.index", compact('resource', 'rows', 'tabla', 'fields'));
+        return view ("crud.index", compact('resource', 'rows', 'table', 'fields'));
 
     }
 
@@ -72,5 +71,10 @@ class CrudController extends Controller
     public function destroy(string $resource, string $id)
     {
         //
+    }
+
+    public function create(string $resource){
+        $table=__("$resource.table");
+        return view ("$resource.create, compact('resource", 'table');
     }
 }
